@@ -1,0 +1,348 @@
+{
+  "seed": 42,
+  "datasets": {
+    "CMC-202 (log CMC, surfactants)": {
+      "n": 202,
+      "kind": "proxy",
+      "y_range": [
+        -0.8,
+        5.3
+      ],
+      "cv_descriptors": {
+        "Ridge (baseline)": {
+          "RMSE": 0.678,
+          "MAE": 0.519,
+          "R2": 0.672,
+          "Spearman": 0.83
+        },
+        "RandomForest": {
+          "RMSE": 0.74,
+          "MAE": 0.521,
+          "R2": 0.599,
+          "Spearman": 0.802
+        },
+        "GradientBoosting": {
+          "RMSE": 0.689,
+          "MAE": 0.489,
+          "R2": 0.641,
+          "Spearman": 0.826
+        },
+        "GaussianProcess": {
+          "RMSE": 0.533,
+          "MAE": 0.369,
+          "R2": 0.79,
+          "Spearman": 0.867
+        }
+      },
+      "scaffold_split": {
+        "n_train": 161,
+        "n_test": 41,
+        "results": {
+          "Ridge (baseline)": {
+            "RMSE": 0.853,
+            "MAE": 0.639,
+            "R2": 0.362,
+            "Spearman": 0.634
+          },
+          "RandomForest": {
+            "RMSE": 1.09,
+            "MAE": 0.771,
+            "R2": -0.041,
+            "Spearman": 0.588
+          },
+          "GradientBoosting": {
+            "RMSE": 0.999,
+            "MAE": 0.739,
+            "R2": 0.126,
+            "Spearman": 0.685
+          },
+          "GaussianProcess": {
+            "RMSE": 1.045,
+            "MAE": 0.832,
+            "R2": 0.042,
+            "Spearman": 0.563
+          }
+        }
+      },
+      "gp_calibration": {
+        "coverage_1sigma": 0.728,
+        "coverage_2sigma": 0.936,
+        "expected_calibration_error": 0.055,
+        "mean_predicted_std": 0.49,
+        "rms_error": 0.546
+      },
+      "ablation_feature_sets": {
+        "descriptors(15)": {
+          "RMSE": 0.741,
+          "R2": 0.596,
+          "Spearman": 0.8
+        },
+        "morgan(2048)": {
+          "RMSE": 0.924,
+          "R2": 0.398,
+          "Spearman": 0.621
+        },
+        "both": {
+          "RMSE": 0.69,
+          "R2": 0.656,
+          "Spearman": 0.818
+        }
+      },
+      "ablation_descriptor_count": {
+        "r2_by_n_descriptors": {
+          "3": 0.569,
+          "5": 0.729,
+          "10": 0.786,
+          "15": 0.79
+        },
+        "top5_descriptors": [
+          "MolMR",
+          "NumRotatableBonds",
+          "MolLogP",
+          "Kappa1",
+          "NumHDonors"
+        ]
+      },
+      "active_learning": {
+        "target_top_k": 11,
+        "n": 202,
+        "strategies": {
+          "random": {
+            "median_queries": 12.0,
+            "mean_queries": 17.7
+          },
+          "uncertainty": {
+            "median_queries": 9.0,
+            "mean_queries": 11.4
+          },
+          "greedy_exploit": {
+            "median_queries": 10.0,
+            "mean_queries": 12.4
+          }
+        },
+        "reduction_vs_random_pct": 25.0
+      }
+    },
+    "ESOL (log solubility)": {
+      "n": 1128,
+      "kind": "benchmark",
+      "y_range": [
+        -11.6,
+        1.58
+      ],
+      "cv_descriptors": {
+        "Ridge (baseline)": {
+          "RMSE": 0.96,
+          "MAE": 0.749,
+          "R2": 0.789,
+          "Spearman": 0.883
+        },
+        "RandomForest": {
+          "RMSE": 0.692,
+          "MAE": 0.502,
+          "R2": 0.89,
+          "Spearman": 0.941
+        },
+        "GradientBoosting": {
+          "RMSE": 0.707,
+          "MAE": 0.532,
+          "R2": 0.885,
+          "Spearman": 0.936
+        },
+        "GaussianProcess": {
+          "RMSE": 0.694,
+          "MAE": 0.485,
+          "R2": 0.89,
+          "Spearman": 0.943
+        }
+      },
+      "scaffold_split": {
+        "n_train": 902,
+        "n_test": 226,
+        "results": {
+          "Ridge (baseline)": {
+            "RMSE": 1.294,
+            "MAE": 0.948,
+            "R2": 0.596,
+            "Spearman": 0.877
+          },
+          "RandomForest": {
+            "RMSE": 0.992,
+            "MAE": 0.762,
+            "R2": 0.762,
+            "Spearman": 0.887
+          },
+          "GradientBoosting": {
+            "RMSE": 0.94,
+            "MAE": 0.72,
+            "R2": 0.787,
+            "Spearman": 0.888
+          },
+          "GaussianProcess": {
+            "RMSE": 1.346,
+            "MAE": 0.979,
+            "R2": 0.563,
+            "Spearman": 0.782
+          }
+        }
+      },
+      "gp_calibration": {
+        "coverage_1sigma": 0.717,
+        "coverage_2sigma": 0.942,
+        "expected_calibration_error": 0.032,
+        "mean_predicted_std": 0.631,
+        "rms_error": 0.696
+      },
+      "ablation_feature_sets": {
+        "descriptors(15)": {
+          "RMSE": 0.693,
+          "R2": 0.889,
+          "Spearman": 0.941
+        },
+        "morgan(2048)": {
+          "RMSE": 1.189,
+          "R2": 0.675,
+          "Spearman": 0.821
+        },
+        "both": {
+          "RMSE": 0.678,
+          "R2": 0.895,
+          "Spearman": 0.944
+        }
+      },
+      "ablation_descriptor_count": {
+        "r2_by_n_descriptors": {
+          "3": 0.864,
+          "5": 0.878,
+          "10": 0.887,
+          "15": 0.89
+        },
+        "top5_descriptors": [
+          "MolLogP",
+          "MolMR",
+          "MolWt",
+          "TPSA",
+          "Kappa1"
+        ]
+      }
+    },
+    "Lipophilicity (logD)": {
+      "n": 4200,
+      "kind": "benchmark",
+      "y_range": [
+        -1.5,
+        4.5
+      ],
+      "cv_descriptors": {
+        "Ridge (baseline)": {
+          "RMSE": 1.031,
+          "MAE": 0.828,
+          "R2": 0.263,
+          "Spearman": 0.52
+        },
+        "RandomForest": {
+          "RMSE": 0.853,
+          "MAE": 0.641,
+          "R2": 0.496,
+          "Spearman": 0.701
+        },
+        "GradientBoosting": {
+          "RMSE": 0.933,
+          "MAE": 0.735,
+          "R2": 0.397,
+          "Spearman": 0.622
+        },
+        "GaussianProcess": {
+          "RMSE": 0.855,
+          "MAE": 0.639,
+          "R2": 0.494,
+          "Spearman": 0.706
+        }
+      },
+      "scaffold_split": {
+        "n_train": 3360,
+        "n_test": 840,
+        "results": {
+          "Ridge (baseline)": {
+            "RMSE": 1.068,
+            "MAE": 0.856,
+            "R2": 0.214,
+            "Spearman": 0.485
+          },
+          "RandomForest": {
+            "RMSE": 0.968,
+            "MAE": 0.749,
+            "R2": 0.353,
+            "Spearman": 0.584
+          },
+          "GradientBoosting": {
+            "RMSE": 0.986,
+            "MAE": 0.779,
+            "R2": 0.33,
+            "Spearman": 0.547
+          },
+          "GaussianProcess": {
+            "RMSE": 0.998,
+            "MAE": 0.769,
+            "R2": 0.312,
+            "Spearman": 0.557
+          }
+        }
+      },
+      "gp_calibration": {
+        "coverage_1sigma": 0.728,
+        "coverage_2sigma": 0.943,
+        "expected_calibration_error": 0.037,
+        "mean_predicted_std": 0.837,
+        "rms_error": 0.855
+      },
+      "ablation_feature_sets": {
+        "descriptors(15)": {
+          "RMSE": 0.853,
+          "R2": 0.496,
+          "Spearman": 0.701
+        },
+        "morgan(2048)": {
+          "RMSE": 0.825,
+          "R2": 0.528,
+          "Spearman": 0.724
+        },
+        "both": {
+          "RMSE": 0.692,
+          "R2": 0.669,
+          "Spearman": 0.811
+        }
+      },
+      "ablation_descriptor_count": {
+        "r2_by_n_descriptors": {
+          "3": 0.251,
+          "5": 0.388,
+          "10": 0.49,
+          "15": 0.494
+        },
+        "top5_descriptors": [
+          "MolLogP",
+          "TPSA",
+          "FractionCSP3",
+          "NumHAcceptors",
+          "NumHDonors"
+        ]
+      }
+    }
+  },
+  "published_baselines": {
+    "ESOL (log solubility)": {
+      "unit": "log10 mol/L, test RMSE",
+      "MoleculeNet RF (Wu et al. 2018)": 1.07,
+      "MoleculeNet GC graph-conv (Wu et al. 2018)": 0.97,
+      "note": "Wu et al., Chem. Sci. 2018, MoleculeNet; random split test RMSE."
+    },
+    "Lipophilicity (logD)": {
+      "unit": "log D, test RMSE",
+      "MoleculeNet RF (Wu et al. 2018)": 0.88,
+      "MoleculeNet GC graph-conv (Wu et al. 2018)": 0.66,
+      "note": "Wu et al., Chem. Sci. 2018, MoleculeNet; random split test RMSE."
+    }
+  },
+  "runtime_seconds": 560.4
+}

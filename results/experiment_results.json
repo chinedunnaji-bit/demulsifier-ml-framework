@@ -1,0 +1,88 @@
+{
+  "n_surfactants": 202,
+  "logCMC_range": [
+    -0.8,
+    5.3
+  ],
+  "cv_descriptors": {
+    "Ridge (baseline)": {
+      "RMSE": 0.678,
+      "MAE": 0.519,
+      "R2": 0.672,
+      "Spearman": 0.83
+    },
+    "RandomForest": {
+      "RMSE": 0.74,
+      "MAE": 0.521,
+      "R2": 0.599,
+      "Spearman": 0.802
+    },
+    "GradientBoosting": {
+      "RMSE": 0.689,
+      "MAE": 0.489,
+      "R2": 0.641,
+      "Spearman": 0.826
+    },
+    "GaussianProcess": {
+      "RMSE": 0.533,
+      "MAE": 0.369,
+      "R2": 0.79,
+      "Spearman": 0.867
+    }
+  },
+  "cv_morgan_rf": {
+    "RMSE": 0.924,
+    "R2": 0.398,
+    "Spearman": 0.621,
+    "MAE": 0.715
+  },
+  "scaffold_split": {
+    "n_train": 161,
+    "n_test": 41,
+    "results": {
+      "Ridge (baseline)": {
+        "RMSE": 0.853,
+        "MAE": 0.639,
+        "R2": 0.362,
+        "Spearman": 0.634
+      },
+      "RandomForest": {
+        "RMSE": 1.09,
+        "MAE": 0.771,
+        "R2": -0.041,
+        "Spearman": 0.588
+      },
+      "GradientBoosting": {
+        "RMSE": 0.999,
+        "MAE": 0.739,
+        "R2": 0.126,
+        "Spearman": 0.685
+      },
+      "GaussianProcess": {
+        "RMSE": 1.045,
+        "MAE": 0.832,
+        "R2": 0.042,
+        "Spearman": 0.563
+      }
+    }
+  },
+  "active_learning": {
+    "target_top_k": 11,
+    "n": 202,
+    "strategies": {
+      "random": {
+        "median_queries": 12.0,
+        "mean_queries": 17.7
+      },
+      "uncertainty": {
+        "median_queries": 9.0,
+        "mean_queries": 11.4
+      },
+      "greedy_exploit": {
+        "median_queries": 10.0,
+        "mean_queries": 12.4
+      }
+    },
+    "reduction_vs_random_pct": 25.0
+  }
+}

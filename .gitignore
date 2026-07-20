@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Restricted-license datasets fetched by code/download_data.py (do not commit)
+code/data/cmc_202.csv
+code/data/brozos_test.xlsx
